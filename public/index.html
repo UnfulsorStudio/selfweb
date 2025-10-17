@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SelfWeb · 个人站 + AI聊天</title>
+    <link rel="stylesheet" href="./assets/styles.css" />
+  </head>
+  <body>
+    <!--
+      单页应用（SPA）结构说明：
+      - 顶部导航：路由到 首页/个人信息/博客/聊天
+      - 主内容区：根据路由动态渲染模块
+      - 所有JS均为模块化，注释为中文，便于维护
+    -->
+    <header class="site-header">
+      <div class="logo">🧭 SelfWeb</div>
+      <nav class="nav">
+        <a href="#/home" data-link>首页</a>
+        <a href="#/info" data-link>个人信息</a>
+        <a href="#/blog" data-link>个人博客</a>
+        <a href="#/chat" class="cta" data-link>AI聊天</a>
+      </nav>
+    </header>
+
+    <main id="app" class="app"></main>
+
+    <footer class="site-footer">
+      <span>© 2025 SelfWeb. 架构：前端SPA + Express代理。</span>
+    </footer>
+
+    <!-- 入口脚本：模块化加载路由与页面 -->
+    <script type="module" src="./assets/app.js"></script>
+  </body>
+  </html>

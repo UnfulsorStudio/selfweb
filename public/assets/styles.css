@@ -1,0 +1,113 @@
+/*
+ * 样式：基础排版 + 交互首页效果 + 聊天与博客模块
+ * 主题为浅色，可根据需求扩展暗色模式
+ */
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --primary: #3b82f6;
+  --accent: #22c55e;
+  --border: #e2e8f0;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* 全站壁纸背景（所有页面应用） */
+body {
+  background-image: url('/assets/wallpaper.avif');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  /* 通过混合模式降低背景干扰，模拟柔化效果 */
+  background-color: rgba(248, 250, 252, 0.6);
+  background-blend-mode: soft-light;
+}
+
+/* 背景效果 Canvas 层级与柔化 */
+.bgfx-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  filter: blur(2px) contrast(1.05) saturate(1.02);
+}
+
+.site-header {
+  position: sticky; top: 0;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 20px; background: var(--card);
+  border-bottom: 1px solid var(--border);
+  position: relative; z-index: 1;
+}
+.logo { font-weight: 700; letter-spacing: .2px; }
+.nav a {
+  margin-left: 10px; padding: 8px 12px; border-radius: 8px;
+  text-decoration: none; color: var(--text);
+}
+.nav a:hover { background: #f1f5f9; }
+.nav .cta { background: var(--primary); color: white; }
+.nav .cta:hover { opacity: .9; }
+
+.app { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+.app { position: relative; z-index: 1; padding-bottom: 80px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; }
+.card.pad { padding: 20px; }
+.muted { color: var(--muted); }
+
+/* 首页：Hero 互动效果 */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 40px 24px;
+  min-height: 240px;
+  border-radius: 16px;
+  background: radial-gradient(1200px 400px at var(--mx,50%) var(--my,50%), rgba(59,130,246,0.20), rgba(34,197,94,0.15));
+  transition: background 200ms ease;
+  border: none; /* 透明叠加渐变，让下方壁纸透出 */
+}
+.hero h1 { margin: 0 0 8px; }
+.hero .sub { margin: 0; }
+.hero .actions { margin-top: 16px; display: flex; gap: 12px; }
+.btn { border: 1px solid var(--border); background: white; color: var(--text); padding: 10px 14px; border-radius: 12px; cursor: pointer; }
+.btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+.btn:hover { transform: translateY(-1px); }
+
+/* 博客列表 */
+.blog-list { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.blog-item { padding: 16px; border-radius: 14px; border: 1px solid var(--border); background: var(--card); }
+.blog-item h3 { margin: 0 0 6px; }
+.blog-search { display: flex; gap: 10px; margin-bottom: 14px; }
+.input { flex: 1; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); }
+
+/* 聊天模块 */
+.chat-wrap { display: grid; grid-template-rows: 1fr auto; gap: 12px; height: 520px; position: relative; }
+.messages { overflow: auto; padding: 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); z-index: 1; }
+.msg { margin-bottom: 12px; }
+.msg .role { font-weight: 600; margin-right: 6px; }
+.composer { display: flex; gap: 10px; position: sticky; bottom: 0; z-index: 2; padding: 8px; border-radius: 12px; background: rgba(255,255,255,0.35); backdrop-filter: saturate(1.05) blur(5px); }
+.composer .input { flex: 1; }
+.typing { font-size: 12px; color: var(--muted); }
+
+.site-footer {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  text-align: center; padding: 12px 20px;
+  color: var(--muted);
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: saturate(1.05) blur(5px);
+  border-top: 1px solid var(--border);
+  z-index: 2;
+}
+
+/* 半透明卡片（用于首页普通内容区） */
+.translucent {
+  background: rgba(255, 255, 255, 0.20);
+  backdrop-filter: saturate(1.05) blur(6px);
+}
