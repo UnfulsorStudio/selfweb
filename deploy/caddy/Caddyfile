@@ -1,4 +1,4 @@
-# Caddy v2 配置（Windows）
+# Caddy v2 配置（Windows服务器）
 
 www.acbigplayer.top {
   redir https://acbigplayer.top{uri} permanent
@@ -7,11 +7,11 @@ www.acbigplayer.top {
 acbigplayer.top {
   encode zstd gzip
 
-  # 静态站点根目录（相对当前工作目录）
-  root * public
+  # 静态站点根目录（Windows绝对路径）
+  root * C:\Users\Administrator\selfweb\public
   file_server
 
-  # API 反向代理到本机 Node
+  # API 反向代理到本机 Node.js 服务器
   @api path /api/*
   reverse_proxy @api 127.0.0.1:3000
 
